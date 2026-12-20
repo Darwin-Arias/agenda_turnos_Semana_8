@@ -1,0 +1,7 @@
+evidencias/
+*.tar
+*.zip
+.vscode/
+__pycache__/
+node_modules/
+.env

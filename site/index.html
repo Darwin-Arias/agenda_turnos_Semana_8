@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgendaTurnos | Horas médicas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>AgendaTurnos</h1>
+    <p class="sub">Revisa las especialidades de nuestros centros de atención ambulatoria y pide tu hora médica.</p>
+  </header>
+
+  <main>
+    <section id="especialidades">
+      <h2>Especialidades</h2>
+      <p>Estos son los horarios disponibles de esta semana. Los datos son simulados, solo para demostración.</p>
+      <div class="tabla">
+        <table>
+          <thead>
+            <tr><th>Especialidad</th><th>Días de atención</th><th>Horarios</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Medicina general</td><td>Lunes a viernes</td><td>08:00 - 17:00</td></tr>
+            <tr><td>Pediatría</td><td>Lunes, miércoles y viernes</td><td>09:00 - 13:00</td></tr>
+            <tr><td>Ginecología</td><td>Martes y jueves</td><td>10:00 - 16:00</td></tr>
+            <tr><td>Cardiología</td><td>Miércoles</td><td>14:00 - 18:00</td></tr>
+            <tr><td>Dermatología</td><td>Jueves</td><td>09:00 - 12:00</td></tr>
+            <tr><td>Kinesiología</td><td>Lunes a viernes</td><td>08:00 - 19:00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="solicitud">
+      <h2>Solicitar una hora</h2>
+      <p>El formulario es una maqueta: no envía ni guarda información.</p>
+      <form id="form-hora">
+        <label>Nombre completo
+          <input type="text" name="nombre" required>
+        </label>
+        <label>Especialidad
+          <select name="especialidad" required>
+            <option value="">Elige una especialidad</option>
+            <option>Medicina general</option>
+            <option>Pediatría</option>
+            <option>Ginecología</option>
+            <option>Cardiología</option>
+            <option>Dermatología</option>
+            <option>Kinesiología</option>
+          </select>
+        </label>
+        <label>Fecha preferida
+          <input type="date" name="fecha" required>
+        </label>
+        <button type="submit">Solicitar hora</button>
+        <p id="mensaje" role="status"></p>
+      </form>
+    </section>
+
+    <section id="estado">
+      <h2>Estado del servicio</h2>
+      <div class="estado">
+        <p><strong>Servicio operativo.</strong> El portal responde con normalidad.</p>
+        <p><a href="verificacion.html">Ver página de verificación</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>AgendaTurnos, proyecto de práctica DevOps. Información simulada.</p>
+  </footer>
+
+  <script>
+    // Formulario no funcional: solo muestra un mensaje y no envía datos
+    document.getElementById("form-hora").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("mensaje").textContent =
+        "Solicitud simulada. Esta demostración no envía ni guarda datos.";
+    });
+  </script>
+</body>
+</html>
